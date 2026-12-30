@@ -1,0 +1,33 @@
+# La fiecare versiune publicată (versiune.json schimbat) face un release cu noutățile și APK-ul.
+# APK-ul vine gata semnat de pe calculator; aici nu se construiește nimic.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: [versiune.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Creează release-ul
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ ! -f versiune.json ]; then echo "Nicio versiune publicată."; exit 0; fi
+          versiune=$(jq -r .versiune versiune.json)
+          fisier=$(jq -r .fisier versiune.json)
+          echo "$(jq -r .sha256 versiune.json)  $fisier" | sha256sum --check
+          if gh release view "v$versiune" >/dev/null 2>&1; then echo "Release-ul v$versiune există deja."; exit 0; fi
+          jq -r '"## Ce aduce în plus\n", (.noutati[] | "- " + .), "\n## Instalare\n\nDin aplicație: Mai mult → Actualizare. Sau descarcă APK-ul de mai jos și instalează-l peste cel vechi, fără dezinstalare."' versiune.json > note.md
+          gh release create "v$versiune" "$fisier" --target "$GITHUB_SHA" --title "HikingBuddy $versiune" --notes-file note.md --latest
