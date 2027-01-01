@@ -1,12 +1,13 @@
 {
-  "cod": 7,
-  "versiune": "2.2",
-  "fisier": "hikingbuddy-2.2.apk",
-  "marime": 7705845,
-  "sha256": "f0ae85ad59df43510ee09fb2fccbd4816993fe148890bfce88e151386495be49",
+  "cod": 8,
+  "versiune": "2.3",
+  "fisier": "hikingbuddy-2.3.apk",
+  "marime": 7676558,
+  "sha256": "2580fbee6ac383bd602ff1694b462c20c548b52315bb7450a34cecac632c7e54",
   "noutati": [
-    "Aplicația se numește acum HikingBuddy.",
-    "Versiunile noi se instalează din aplicație: Mai mult → Actualizare. Ștampilele, planul și hărțile salvate rămân.",
-    "Când apare o versiune nouă, vezi un buton pe ecranul Hartă."
+    "Peste 100 de trasee noi, între care Via Mariae și Drumul Maramureșului.",
+    "Potecile nemarcate de munte apar cu linie maro întreruptă. Nu sunt verificate; le poți ascunde din filtre.",
+    "Planificatorul te avertizează când pleci înainte de răsărit.",
+    "Itinerariul nou pornește cu data corectă și după miezul nopții."
   ]
 }

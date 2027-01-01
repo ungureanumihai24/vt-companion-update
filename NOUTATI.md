@@ -2,6 +2,13 @@
 
 Ce aduce fiecare versiune, pe scurt, pentru cine folosește aplicația. Cea mai nouă e prima.
 
+## 2.3
+
+- Peste 100 de trasee noi, între care Via Mariae și Drumul Maramureșului.
+- Potecile nemarcate de munte apar cu linie maro întreruptă. Nu sunt verificate; le poți ascunde din filtre.
+- Planificatorul te avertizează când pleci înainte de răsărit.
+- Itinerariul nou pornește cu data corectă și după miezul nopții.
+
 ## 2.2
 
 - Aplicația se numește acum HikingBuddy.
